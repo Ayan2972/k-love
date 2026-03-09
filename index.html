@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love ❤️</title>
+    <style>
+        /* --- CSS STYLES --- */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff8fa3;
+            --gold: #ffd700;
+            --bg: #0f0510; /* Darker background for better VFX */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Start Overlay */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            transition: opacity 1s ease;
+        }
+
+        #start-btn {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px var(--primary);
+            animation: pulse 2s infinite;
+        }
+
+        /* Sections */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.8), 0 0 30px var(--primary);
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        p { font-size: 1.2rem; line-height: 1.6; max-width: 600px; margin: 0 auto; }
+
+        /* Background VFX Container */
+        .vfx-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            color: var(--primary);
+            font-size: 20px;
+            animation: floatUp 10s linear infinite;
+            opacity: 0.6;
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: twinkle 3s infinite;
+        }
+
+        /* Shooting Stars */
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, white);
+            transform: rotate(-45deg);
+            animation: shoot 5s infinite;
+            opacity: 0;
+        }
+
+        /* Heartbeat Animation */
+        .heartbeat {
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Music Control */
+        #music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s;
+        }
+        #music-control:hover { transform: scale(1.2); }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes shoot {
+            0% { top: -10%; left: -10%; opacity: 1; }
+            10% { opacity: 1; }
+            100% { top: 110%; left: 110%; opacity: 0; }
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Start Overlay -->
+    <div id="start-overlay">
+        <h1 style="color:white; margin-bottom:20px;">For My Love ❤️</h1>
+        <button id="start-btn">Click to Open Gift</button>
+    </div>
+
+    <!-- VFX Background -->
+    <div class="vfx-container" id="vfx-container"></div>
+
+    <!-- Audio (Replace 'music.mp3' with your file) -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Control -->
+    <div id="music-control" onclick="toggleMusic()">🎵</div>
+
+    <!-- Section 1: Opening -->
+    <section id="section1">
+        <h1 class="heartbeat">Happy Birthday, My Love</h1>
+        <p>Here's to another year of making memories together.</p>
+        <div style="font-size: 3rem; margin-top: 20px;">💖</div>
+    </section>
+
+    <!-- Section 2: Feelings (Renumbered) -->
+    <section id="section2">
+        <h2>My Feelings</h2>
+        <p>You are my sunshine, my safe place, my everything. <br> You brighten my darkest days.</p>
+        <div style="font-size: 4rem; margin-top: 20px;">❤️‍🔥</div>
+    </section>
+
+    <!-- Section 3: Wishes (Renumbered) -->
+    <section id="section3">
+        <h2>Birthday Wishes</h2>
+        <p>May all your dreams take flight this year 🎈</p>
+        <div class="balloons-container">
+            <div class="balloon" style="left: 20%; animation-delay: 0s; background: #ff4d6d;"></div>
+            <div class="balloon" style="left: 50%; animation-delay: 2s; background: #ffd700;"></div>
+            <div class="balloon" style="left: 80%; animation-delay: 4s; background: #ff8fa3;"></div>
+        </div>
+    </section>
+
+    <!-- Section 4: Closing (Renumbered) -->
+    <section id="section4">
+        <h1 class="heartbeat">I Love You Forever</h1>
+        <p>Happy Birthday, Beautiful! 🌹</p>
+        <div style="font-size: 5rem; margin-top: 20px;">💍</div>
+    </section>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // 1. Start Overlay & Music
+        const startBtn = document.getElementById('start-btn');
+        const overlay = document.getElementById('start-overlay');
+        const audio = document.getElementById('bg-music');
+        let isPlaying = false;
+
+        startBtn.addEventListener('click', () => {
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 1000);
+            audio.play();
+            isPlaying = true;
+            startVFX();
+        });
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                document.getElementById('music-control').innerText = '🔇';
+            } else {
+                audio.play();
+                document.getElementById('music-control').innerText = '🎵';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // 2. VFX Generator (Hearts, Sparkles, Shooting Stars)
+        function startVFX() {
+            const container = document.getElementById('vfx-container');
+            
+            // Floating Hearts
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 3 + 5 + 's';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }, 300);
+
+            // Sparkles
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.style.animationDuration = Math.random() * 2 + 1 + 's';
+                container.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 3000);
+            }, 500);
+
+            // Shooting Stars
+            setInterval(() => {
+                const star = document.createElement('div');
+                star.classList.add('shooting-star');
+                star.style.top = Math.random() * 50 + '%';
+                star.style.left = Math.random() * 50 + '%';
+                star.style.animationDuration = Math.random() * 2 + 3 + 's';
+                container.appendChild(star);
+                setTimeout(() => star.remove(), 5000);
+            }, 4000);
+        }
+
+        // 3. Scroll Animation (Fade In Sections)
+        const sections = document.querySelectorAll('section');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.3 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+    </script>
+</body>
+</html>
